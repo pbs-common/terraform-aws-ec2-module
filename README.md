@@ -5,7 +5,7 @@
 ### Using the Repo Source
 
 ```hcl
-github.com/pbs/terraform-aws-ec2-module?ref=0.0.1
+github.com/pbs/terraform-aws-ec2-module?ref=x.y.z
 ```
 
 ### Alternative Installation Methods
@@ -35,7 +35,7 @@ Integrate this module like so:
 
 ```hcl
 module "ec2" {
-  source = "github.com/pbs/terraform-aws-ec2-module?ref=0.0.1"
+  source = "github.com/pbs/terraform-aws-ec2-module?ref=x.y.z"
 
   # Required Parameters
   instance_type = var.instance_type
@@ -56,7 +56,7 @@ module "ec2" {
 
 If this repo is added as a subtree, then the version of the module should be close to the version shown here:
 
-`0.0.1`
+`x.y.z`
 
 Note, however that subtrees can be altered as desired within repositories.
 
@@ -79,7 +79,7 @@ Below is automatically generated documentation on this Terraform module using [t
 
 | Name | Version |
 |------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | 6.70.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | 6.74.0 |
 
 ## Modules
 

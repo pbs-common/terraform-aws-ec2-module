@@ -5,7 +5,7 @@
 ### Using the Repo Source
 
 ```hcl
-github.com/pbs/terraform-aws-ec2-module?ref=0.0.1
+github.com/pbs/terraform-aws-ec2-module?ref=x.y.z
 ```
 
 ### Alternative Installation Methods
@@ -35,7 +35,7 @@ Integrate this module like so:
 
 ```hcl
 module "ec2" {
-  source = "github.com/pbs/terraform-aws-ec2-module?ref=0.0.1"
+  source = "github.com/pbs/terraform-aws-ec2-module?ref=x.y.z"
 
   # Required Parameters
   instance_type = var.instance_type
@@ -56,7 +56,7 @@ module "ec2" {
 
 If this repo is added as a subtree, then the version of the module should be close to the version shown here:
 
-`0.0.1`
+`x.y.z`
 
 Note, however that subtrees can be altered as desired within repositories.
 
@@ -79,7 +79,7 @@ Below is automatically generated documentation on this Terraform module using [t
 
 | Name | Version |
 |------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | 6.70.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | 6.74.0 |
 
 ## Modules
 
@@ -244,6 +244,7 @@ No modules.
 | <a name="input_waf_log_destination_arn"></a> [waf\_log\_destination\_arn](#input\_waf\_log\_destination\_arn) | (optional) ARN of a CloudWatch log group, S3 bucket or Firehose stream (name starting aws-waf-logs-) for web ACL logs. Null disables logging | `string` | `null` | no |
 | <a name="input_waf_managed_rule_groups"></a> [waf\_managed\_rule\_groups](#input\_waf\_managed\_rule\_groups) | (optional) Managed rule groups in the created web ACL, evaluated in list order. rules\_to\_count switches individual rules to count-only | <pre>list(object({<br/>    name           = string<br/>    vendor_name    = optional(string, "AWS")<br/>    rules_to_count = optional(list(string), [])<br/>  }))</pre> | <pre>[<br/>  {<br/>    "name": "AWSManagedRulesCommonRuleSet"<br/>  },<br/>  {<br/>    "name": "AWSManagedRulesKnownBadInputsRuleSet"<br/>  },<br/>  {<br/>    "name": "AWSManagedRulesAmazonIpReputationList"<br/>  }<br/>]</pre> | no |
 | <a name="input_waf_rate_limit"></a> [waf\_rate\_limit](#input\_waf\_rate\_limit) | (optional) Block IPs exceeding this many requests per 5 minutes in the created web ACL. Null disables the rate rule | `number` | `null` | no |
+| <a name="input_waf_tier"></a> [waf\_tier](#input\_waf\_tier) | WAF tier classification tag value, written to the pbs:waf-tier tag. One of protected or read-only. Applied after var.tags, so it cannot be overridden through them. | `string` | `"protected"` | no |
 | <a name="input_web_acl_arn"></a> [web\_acl\_arn](#input\_web\_acl\_arn) | (optional) ARN of an existing regional web ACL to attach to the load balancer instead of creating one. Requires create\_lb and cannot be combined with create\_waf | `string` | `null` | no |
 
 ## Outputs
